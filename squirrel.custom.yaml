@@ -12,9 +12,6 @@ patch:
     # tmux 前缀 Ctrl+L 后的下一个键不进拼音，见 lua/tmux_prefix.lua
     com.mitchellh.ghostty:
       tmux_prefix: true
-    # Rex 按标签各记中英状态，见 lua/ascii_memory.lua
-    com.superlogical.rex:
-      rex_tab: true
     # com.apple.dt.Xcode:
     #   ascii_mode: true
     # com.runningwithcrayons.Alfred:
