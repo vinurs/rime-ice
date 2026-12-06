@@ -64,7 +64,7 @@ make -C others/script/ lint
   - `en`：核心英文词库，收录英文词。
   - `en_ext`：扩展英文词库，收录在词典里面一般不会收录的英文词，例如网络用词，产品名称，特别缩写，标准名称。
 - `en_dicts/*.txt`：中英混合词库文件，由 `others/cn_en.txt` 派生。
-- `opencc/`：OpenCC 映射文件，控制 Emoji 和部分特殊词输出，由 `others/emoji-map.txt` 派生。
+- `opencc/`：OpenCC 映射文件。`emoji.txt` 由 `others/emoji-map.txt` 生成；`others.txt`（特殊词，如月份、星期）手工维护，构建只校验其中文词在 base 词库中。
 - `lua/`：Lua 扩展脚本，使用 `librime-lua` API。
 - `others/script/`：构建、检查和测试脚本。
 - `others/recipes/`：plum 配方文件。
