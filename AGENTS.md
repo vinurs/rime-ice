@@ -6,8 +6,6 @@
 
 - 禁止删除任何文件。
 - 禁止修改 README.md。
-- 修改或添加内容对文件时，按「主要文件和作用」部分的说明放置到对应文件。如果仍有不清楚，阅读文件头的注释做确认。
-- 修改配置、词典后，按「测试和构建命令」部分的说明校验，确保没有错误。
 - 词频默认使用 100，如有重码（编码相同），根据日常使用习惯调整词频权重的值。
 - 提交前 `make -C others/script/ build` 必须无错误、无警告；按提示修复。修复方式与用户要求冲突时，停下说明。
 - 修改或添加中文词，写入 `cn_dicts/` 下对应词典；不要直接修改 `rime_ice.dict.yaml`。
@@ -16,10 +14,7 @@
 - 修改 Emoji 映射时，只改 `others/emoji-map.txt`，再运行构建生成 `opencc/*.txt`。
 - `*.dict.yaml` 文件很大。确认内容时优先读取前 100 行，再用搜索定位；修改时优先用查找、替换或追加，避免整文件重写。
 - 禁止修改 `radical_pinyin.*.yaml` 和 `lua/search.lua`。这些文件从 `mirtlecn/rime-radical-pinyin` 同步；发现问题时应到上游处理。
-- 增删改词条时，建议遵循以下顺序：
-  1. 用 `grep -r "目标词"  <词典目录>/` 确认词条是否已存在
-  2. 按要求将修改写入正确的文件，格式完备，但顺序任意
-  3. 运行 `make -C others/script/ build`，这个脚本将自动排序、去重。如遇错误，根据提示修改。
+- 增删改词条前先 `grep -r "目标词" cn_dicts/ en_dicts/` 查是否已存在，写入顺序不用管，build 会自动排序、去重。
 
 ## 提交规则
 
@@ -50,9 +45,11 @@ make -C others/script/ lint
 
 修改配置（default.yaml、weasel.yaml、squirrel.yaml、*.schema.yaml）和 lua 文件后，运行 `make -C others/script/ lint` 校验。依赖 `yamllint`、`luac`（5.4+）、`luacheck`（`luarocks install luacheck`），缺了再装。
 
+本仓库就是本机正在使用的 `~/Library/Rime`。不要在本机跑 `make -C others/script/ smoke`，也不要设 `SMOKE_ALLOW_DESTRUCTIVE=1`。
+
 ## 主要文件和作用
 
-修改或添加内容对文件时，依照以下说明放置到对应文件：
+修改或添加内容到文件时，依照以下说明放置到对应文件：
 
 - `cn_dicts/`：中文词库文件。
   - `8105`：常用汉字单字。
@@ -64,7 +61,7 @@ make -C others/script/ lint
   - `en`：核心英文词库，收录英文词。
   - `en_ext`：扩展英文词库，收录在词典里面一般不会收录的英文词，例如网络用词，产品名称，特别缩写，标准名称。
 - `en_dicts/*.txt`：中英混合词库文件，由 `others/cn_en.txt` 派生。
-- `opencc/`：OpenCC 映射文件。`emoji.txt` 由 `others/emoji-map.txt` 生成；`others.txt`（特殊词，如月份、星期）手工维护，构建只校验其中文词在 base 词库中。
+- `opencc/`：OpenCC 映射文件。`emoji.txt` 由 `others/emoji-map.txt` 生成。`others.txt` 手工维护，构建会校验其中中文词（不含单字）在 base 或 `cn_dicts/others.dict.yaml` 中存在。
 - `lua/`：Lua 扩展脚本，使用 `librime-lua` API。
 - `others/script/`：构建、检查和测试脚本。
 - `others/recipes/`：plum 配方文件。
